@@ -1,0 +1,39 @@
+{
+  "name": "fashion-hub",
+  "version": "1.0.0",
+  "description": "Modern e-commerce web application with Node.js, Express, and SQLite",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node backend/server.js",
+    "setup": "node backend/create_database.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "docs": "echo \"Documentation available in SYSTEM_SUMMARY.md and TECHNICAL_DOCUMENTATION.md\"",
+    "clean": "rm -rf node_modules package-lock.json && npm install"
+  },
+  "keywords": [
+    "ecommerce",
+    "nodejs",
+    "express",
+    "sqlite",
+    "javascript",
+    "web-application"
+  ],
+  "author": "Fashion Hub Team",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.2.1",
+    "sqlite3": "^5.1.6"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/fashion-hub.git"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

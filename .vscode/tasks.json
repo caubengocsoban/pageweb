@@ -1,0 +1,59 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "sqlproj: Build SQL",
+			"type": "process",
+			"command": "dotnet",
+			"args": [
+				"build",
+				"c:/Users/DNCO/Documents/Shop/SQL/SQL.sqlproj"
+			],
+			"problemMatcher": "$sqlproj-problem-matcher",
+			"isBackground": true,
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"detail": "Builds the SQL SQL project"
+		},
+		{
+			"label": "sqlproj: Build shop",
+			"type": "process",
+			"command": "dotnet",
+			"args": [
+				"build",
+				"c:/Users/DNCO/Documents/Shop/shop/shop.sqlproj",
+				"/p:NetCoreBuild=true",
+				"/p:NETCoreTargetsPath=c:/Users/DNCO/.vscode/extensions/ms-mssql.sql-database-projects-vscode-1.5.7/BuildDirectory",
+				"/p:SystemDacpacsLocation=c:/Users/DNCO/.vscode/extensions/ms-mssql.sql-database-projects-vscode-1.5.7/BuildDirectory"
+			],
+			"problemMatcher": "$sqlproj-problem-matcher",
+			"isBackground": true,
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"detail": "Builds the shop SQL project"
+		},
+		{
+			"label": "sqlproj: Build A",
+			"type": "process",
+			"command": "dotnet",
+			"args": [
+				"build",
+				"c:/Users/DNCO/Documents/Shop/A/A.sqlproj",
+				"/p:NetCoreBuild=true",
+				"/p:NETCoreTargetsPath=c:/Users/DNCO/.vscode/extensions/ms-mssql.sql-database-projects-vscode-1.5.7/BuildDirectory",
+				"/p:SystemDacpacsLocation=c:/Users/DNCO/.vscode/extensions/ms-mssql.sql-database-projects-vscode-1.5.7/BuildDirectory"
+			],
+			"problemMatcher": "$sqlproj-problem-matcher",
+			"isBackground": true,
+			"group": {
+				"kind": "build",
+				"isDefault": false
+			},
+			"detail": "Builds the A SQL project"
+		}
+	]
+}

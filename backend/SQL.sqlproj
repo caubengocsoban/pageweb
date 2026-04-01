@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build">
+  <Sdk Name="Microsoft.Build.Sql" Version="2.0.0" />
+  <PropertyGroup>
+    <Name>FashionShopDatabase</Name>
+    <ProjectGuid>{FA0D572B-B546-40AA-B502-2D990D4FA72E}</ProjectGuid>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql170DatabaseSchemaProvider</DSP>
+    <ModelCollation>1033, CI</ModelCollation>
+    <TargetDatabaseVersion>130</TargetDatabaseVersion>
+  </PropertyGroup>
+
+  <!-- Include SQL schema files -->
+  <ItemGroup>
+    <Build Include="schema.sql" />
+  </ItemGroup>
+
+  <Target Name="BeforeBuild">
+    <Delete Files="$(BaseIntermediateOutputPath)\project.assets.json" />
+  </Target>
+
+  <!-- Custom target to run SQLite database creation -->
+  <Target Name="CreateSQLiteDatabase" AfterTargets="Build">
+    <Message Text="Fashion & Shop Database project built successfully" />
+    <Message Text="To create the database, run: node create_database.js" />
+    <Message Text="To start the application, run: node server.js" />
+  </Target>
+</Project>

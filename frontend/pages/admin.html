@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Admin Panel - Shop JSX</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  .admin-section { margin-top: 30px; }
+  .product-item {
+    border: 1px solid #eee;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: white;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s;
+  }
+  .product-item:hover { transform: scale(1.01); }
+  .product-item img { width: 70px; height: 70px; object-fit: cover; border-radius: 8px; }
+  
+  .edit-form-container {
+    background: #fdfdfd;
+    padding: 25px;
+    border: 2px solid var(--primary-color);
+    border-radius: 15px;
+    margin: 20px 0;
+    display: none;
+    animation: fadeIn 0.3s;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  
+  .form-group-admin { margin-bottom: 15px; }
+  .form-group-admin label { display: block; margin-bottom: 5px; font-weight: bold; color: var(--gray-700); }
+  .form-group-admin input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; }
+  
+  .btn-group { display: flex; gap: 10px; margin-top: 20px; }
+  .btn-save { background: var(--success-color); }
+  .btn-cancel { background: var(--gray-500); }
+  
+  .admin-tabs { display: flex; gap: 10px; margin-bottom: 30px; }
+  .tab { flex: 1; padding: 12px; border-radius: 10px; border: none; cursor: pointer; font-weight: bold; transition: 0.3s; }
+  .tab.active { background: var(--primary-color); color: white; }
+  
+  .add-btn { background: var(--primary-color); margin-bottom: 20px; width: auto; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-content">
+    <h1 onclick="window.location.href='/'" style="cursor:pointer;">👕 Admin Panel - Fashion & Hub</h1>
+    <nav class="nav-menu">
+      <a href="/">Trang chủ</a>
+      <a href="#" onclick="logout()">Đăng xuất</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <h2>Bảng điều khiển quản trị</h2>
+
+  <div class="admin-tabs">
+    <button id="usersTab" class="tab active" onclick="showUsers()">👥 Người dùng</button>
+    <button id="productsTab" class="tab" onclick="showProducts()">🛍️ Sản phẩm</button>
+    <button id="cartsTab" class="tab" onclick="showUserCarts()">🛒 Giỏ hàng</button>
+    <button id="ordersTab" class="tab" onclick="showOrders()">📦 Đơn hàng</button>
+  </div>
+
+  <!-- Section: Users -->
+  <div id="users-section" class="admin-section">
+    <h3>Danh sách người dùng hệ thống</h3>
+    <div id="users-list"></div>
+  </div>
+
+  <!-- Section: Products -->
+  <div id="products-section" class="admin-section" style="display: none;">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <h3>Quản lý kho hàng</h3>
+      <button onclick="showAddProductForm()" class="add-btn">+ Thêm sản phẩm</button>
+    </div>
+
+    <!-- Form: Add Product -->
+    <div id="add-product-form" class="edit-form-container">
+      <h4>📦 Thêm sản phẩm mới</h4>
+      <div class="form-group-admin">
+        <label>Tên sản phẩm</label>
+        <input type="text" id="newProductName" placeholder="Ví dụ: Áo thun Polo">
+      </div>
+      <div class="form-group-admin">
+        <label>Giá bán (VNĐ)</label>
+        <input type="number" id="newProductPrice" placeholder="Ví dụ: 250000">
+      </div>
+      <div class="form-group-admin">
+        <label>Link hình ảnh</label>
+        <input type="text" id="newProductImage" placeholder="https://...">
+      </div>
+      <div class="btn-group">
+        <button class="btn-save" onclick="addProduct()">Xác nhận thêm</button>
+        <button class="btn-cancel" onclick="hideAddProductForm()">Hủy bỏ</button>
+      </div>
+    </div>
+
+    <!-- Form: Edit Product -->
+    <div id="edit-product-form" class="edit-form-container">
+      <h4>✏️ Chỉnh sửa sản phẩm</h4>
+      <input type="hidden" id="editProductId">
+      <div class="form-group-admin">
+        <label>Tên sản phẩm</label>
+        <input type="text" id="editProductName">
+      </div>
+      <div class="form-group-admin">
+        <label>Giá bán mới (VNĐ)</label>
+        <input type="number" id="editProductPrice">
+      </div>
+      <div class="form-group-admin">
+        <label>Link hình ảnh mới</label>
+        <input type="text" id="editProductImage">
+      </div>
+      <div class="btn-group">
+        <button class="btn-save" onclick="saveEditProduct()">Lưu thay đổi</button>
+        <button class="btn-cancel" onclick="hideEditForm()">Hủy bỏ</button>
+      </div>
+    </div>
+
+    <div id="products-list"></div>
+  </div>
+
+  <!-- Section: Carts -->
+  <div id="carts-section" class="admin-section" style="display: none;">
+    <h3>Giỏ hàng đang hoạt động</h3>
+    <div id="user-carts-list"></div>
+  </div>
+
+  <!-- Section: Orders -->
+  <div id="orders-section" class="admin-section" style="display: none;">
+    <h3>Lịch sử đơn hàng hệ thống</h3>
+    <div id="all-orders-list"></div>
+  </div>
+</main>
+
+<script src="../js/script.js"></script>
+<script>
+// --- Quản lý chuyển Tab ---
+function showUsers() {
+  hideAllSections();
+  document.getElementById('users-section').style.display = 'block';
+  document.getElementById('usersTab').classList.add('active');
+  loadUsers();
+}
+
+function showProducts() {
+  hideAllSections();
+  document.getElementById('products-section').style.display = 'block';
+  document.getElementById('productsTab').classList.add('active');
+  loadAdminProducts();
+}
+
+function showUserCarts() {
+  hideAllSections();
+  document.getElementById('carts-section').style.display = 'block';
+  document.getElementById('cartsTab').classList.add('active');
+  loadUserCarts();
+}
+
+function showOrders() {
+  hideAllSections();
+  document.getElementById('orders-section').style.display = 'block';
+  document.getElementById('ordersTab').classList.add('active');
+  loadAdminOrders();
+}
+
+function hideAllSections() {
+  document.querySelectorAll('.admin-section').forEach(s => s.style.display = 'none');
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+}
+
+// --- Quản lý Người dùng ---
+async function loadUsers() {
+  try {
+    const response = await adminFetch('/users');
+    if (response.ok) {
+      const users = await response.json();
+      const container = document.getElementById('users-list');
+      container.innerHTML = '<ul>' + users.map(u => `
+        <li style="margin-bottom:10px;">
+          <strong>${u.username}</strong> - ${u.email} 
+          <span style="color:#888; font-size:0.8rem;">(Tham gia: ${new Date(u.created_at).toLocaleDateString()})</span>
+        </li>
+      `).join('') + '</ul>';
+    }
+  } catch (e) { alert('Lỗi tải người dùng'); }
+}
+
+// --- Quản lý Sản phẩm ---
+async function loadAdminProducts() {
+  try {
+    const response = await fetch('/products?limit=100');
+    if (response.ok) {
+      const data = await response.json();
+      const container = document.getElementById('products-list');
+      container.innerHTML = data.products.map(p => `
+        <div class="product-item">
+          <img src="${p.image}" onerror="this.src='../images/placeholder.jpg'">
+          <div style="flex-grow: 1;">
+            <h4 style="margin: 0;">${p.name}</h4>
+            <p style="margin: 5px 0; color:var(--danger-color); font-weight:bold;">${p.price.toLocaleString()}đ</p>
+          </div>
+          <div style="display:flex; gap:10px;">
+            <button onclick="showEditForm(${p.id}, '${p.name.replace(/'/g, "\\'")}', ${p.price}, '${p.image}')" style="background:var(--accent-color);">Sửa</button>
+            <button onclick="deleteProduct(${p.id})" style="background:var(--danger-color);">Xóa</button>
+          </div>
+        </div>
+      `).join('');
+    }
+  } catch (e) { alert('Lỗi tải sản phẩm'); }
+}
+
+function showAddProductForm() { document.getElementById('add-product-form').style.display = 'block'; }
+function hideAddProductForm() { document.getElementById('add-product-form').style.display = 'none'; }
+
+async function addProduct() {
+  const name = document.getElementById('newProductName').value;
+  const price = parseInt(document.getElementById('newProductPrice').value);
+  const image = document.getElementById('newProductImage').value;
+  if (!name || isNaN(price)) return alert('Vui lòng nhập đủ tên và giá');
+  try {
+    const res = await adminFetch('/products', { method: 'POST', body: JSON.stringify({ name, price, image }) });
+    if (res.ok) { alert('Thêm thành công!'); hideAddProductForm(); loadAdminProducts(); }
+  } catch (e) { alert('Lỗi kết nối'); }
+}
+
+function showEditForm(id, name, price, image) {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.getElementById('edit-product-form').style.display = 'block';
+  document.getElementById('editProductId').value = id;
+  document.getElementById('editProductName').value = name;
+  document.getElementById('editProductPrice').value = price;
+  document.getElementById('editProductImage').value = image;
+}
+
+function hideEditForm() { document.getElementById('edit-product-form').style.display = 'none'; }
+
+async function saveEditProduct() {
+  const id = document.getElementById('editProductId').value;
+  const name = document.getElementById('editProductName').value;
+  const price = parseInt(document.getElementById('editProductPrice').value);
+  const image = document.getElementById('editProductImage').value;
+  try {
+    const res = await adminFetch(`/products/${id}`, { method: 'PUT', body: JSON.stringify({ name, price, image }) });
+    if (res.ok) { alert('Cập nhật thành công!'); hideEditForm(); loadAdminProducts(); }
+  } catch (e) { alert('Lỗi kết nối'); }
+}
+
+async function deleteProduct(id) {
+  if (!confirm('Bạn có chắc muốn xóa?')) return;
+  try {
+    const res = await adminFetch(`/products/${id}`, { method: 'DELETE' });
+    if (res.ok) { alert('Đã xóa!'); loadAdminProducts(); }
+  } catch (e) { alert('Lỗi kết nối'); }
+}
+
+// --- Giỏ hàng ---
+async function loadUserCarts() {
+  try {
+    const response = await adminFetch('/user-carts');
+    if (response.ok) {
+      const userCarts = await response.json();
+      const container = document.getElementById('user-carts-list');
+      container.innerHTML = '';
+      Object.keys(userCarts).forEach(user => {
+        const items = userCarts[user];
+        const total = items.reduce((sum, i) => sum + (i.price * i.quantity), 0);
+        container.innerHTML += `
+          <div style="border:1px solid #ddd; padding:15px; margin-bottom:15px; border-radius:10px; background:white;">
+            <h4 style="margin-top:0;">👤 Khách hàng: ${user}</h4>
+            ${items.map(i => `<p style="margin:5px 0;">- ${i.productName} x ${i.quantity} = ${(i.price * i.quantity).toLocaleString()}đ</p>`).join('')}
+            <p style="border-top:1px dashed #ccc; padding-top:10px; font-weight:bold; text-align:right;">Tổng: ${total.toLocaleString()}đ</p>
+          </div>
+        `;
+      });
+    }
+  } catch (e) { alert('Lỗi tải giỏ hàng'); }
+}
+
+// --- Đơn hàng ---
+async function loadAdminOrders() {
+  try {
+    const response = await adminFetch('/orders'); // Sử dụng /orders
+    if (response.ok) {
+      const orders = await response.json();
+      const container = document.getElementById('all-orders-list');
+      if (orders.length === 0) { container.innerHTML = '<p>Chưa có đơn hàng nào.</p>'; return; }
+      container.innerHTML = orders.map(o => `
+        <div style="border:1px solid #eee; padding:15px; margin-bottom:15px; border-radius:12px; background:white; box-shadow:var(--shadow-sm);">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #f5f5f5; padding-bottom:10px; margin-bottom:10px;">
+            <span style="font-weight:bold; color:var(--primary-color);">Đơn hàng #${o.id}</span>
+            <span style="font-size:0.85rem; color:#888;">${new Date(o.created_at).toLocaleString()}</span>
+          </div>
+          <p><strong>Khách hàng:</strong> ${o.full_name} (@${o.username})</p>
+          <p><strong>SĐT:</strong> ${o.phone} | <strong>Địa chỉ:</strong> ${o.address}</p>
+          <p style="font-size:1.1rem; font-weight:bold; color:var(--danger-color); text-align:right;">Tổng: ${o.total_amount.toLocaleString()}đ</p>
+          <div id="order-items-${o.id}" style="margin-top:10px; padding:10px; background:#f9f9f9; border-radius:8px; font-size:0.9rem;">
+             <button onclick="loadOrderItems(${o.id})" style="padding:5px 10px; font-size:0.8rem;">Xem chi tiết sản phẩm</button>
+          </div>
+        </div>
+      `).join('');
+    }
+  } catch (e) { alert('Lỗi tải đơn hàng'); }
+}
+
+async function loadOrderItems(orderId) {
+  try {
+    const response = await fetch(`/orders/${orderId}`);
+    if (response.ok) {
+      const items = await response.json();
+      const container = document.getElementById(`order-items-${orderId}`);
+      container.innerHTML = items.map(i => `
+        <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+          <span>${i.name} x ${i.quantity}</span>
+          <span>${(i.price * i.quantity).toLocaleString()}đ</span>
+        </div>
+      `).join('');
+    }
+  } catch (e) { alert('Lỗi tải chi tiết'); }
+}
+
+// Khởi tạo
+document.addEventListener('DOMContentLoaded', () => {
+  const user = JSON.parse(localStorage.getItem('user'));
+  if (!localStorage.getItem('login') || !user || user.username !== 'admin') {
+    alert('Chỉ admin mới có thể truy cập trang này');
+    window.location.href = '/';
+  } else {
+    loadUsers();
+  }
+});
+</script>
+</body>
+</html>

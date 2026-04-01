@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard & Database - Fashion & Hub</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+        }
+        body { background: var(--gray-50); font-family: 'Inter', system-ui, -apple-system, sans-serif; color: var(--gray-800); }
+        .dashboard-container { max-width: 1400px; margin: 0 auto; padding: 40px 20px; }
+        
+        .header-box { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; background: white; padding: 25px 40px; border-radius: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+        .header-box h1 { font-size: 1.8rem; font-weight: 800; color: var(--gray-800); margin: 0; }
+        
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 25px; margin-bottom: 40px; }
+        .stat-card { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); border-left: 6px solid var(--primary); transition: transform 0.3s; }
+        .stat-card:hover { transform: translateY(-5px); }
+        .stat-card h3 { font-size: 0.9rem; color: var(--gray-600); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+        .stat-card .value { font-size: 2.2rem; font-weight: 800; color: var(--gray-800); }
+        .stat-card.revenue { border-left-color: var(--success); }
+        .stat-card.users { border-left-color: var(--warning); }
+        .stat-card.products { border-left-color: #ec4899; }
+
+        .content-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 30px; }
+        .data-card { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+        .data-card h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        
+        .table-scroll { max-height: 400px; overflow-y: auto; border: 1px solid var(--gray-100); border-radius: 12px; }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th { position: sticky; top: 0; background: var(--gray-100); padding: 15px; font-weight: 600; color: var(--gray-700); font-size: 0.85rem; }
+        td { padding: 15px; border-bottom: 1px solid var(--gray-50); font-size: 0.9rem; }
+        .img-thumb { width: 45px; height: 45px; object-fit: cover; border-radius: 8px; }
+        
+        .btn-back { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: white; background: var(--gray-800); padding: 12px 24px; border-radius: 12px; font-weight: 600; transition: 0.3s; }
+        .btn-back:hover { background: black; }
+    </style>
+</head>
+<body>
+
+<div class="dashboard-container">
+    <div class="header-box">
+        <div>
+            <h1>🗄️ Database Center</h1>
+            <p style="color: var(--gray-600); margin-top: 5px;">Hệ thống quản lý dữ liệu Fashion & Hub</p>
+        </div>
+        <a href="/" class="btn-back">← Quay lại Shop</a>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="stats-grid">
+        <div class="stat-card revenue">
+            <h3>Tổng doanh thu</h3>
+            <div id="stat-revenue" class="value">0đ</div>
+        </div>
+        <div class="stat-card">
+            <h3>Đơn hàng</h3>
+            <div id="stat-orders" class="value">0</div>
+        </div>
+        <div class="stat-card users">
+            <h3>Người dùng</h3>
+            <div id="stat-users" class="value">0</div>
+        </div>
+        <div class="stat-card products">
+            <h3>Kho hàng</h3>
+            <div id="stat-products" class="value">0</div>
+        </div>
+    </div>
+
+    <div class="content-grid">
+        <!-- Users -->
+        <div class="data-card">
+            <h2>👥 Tài khoản hệ thống</h2>
+            <div class="table-scroll">
+                <table>
+                    <thead><tr><th>Tên đăng nhập</th><th>Email</th><th>Ngày tạo</th></tr></thead>
+                    <tbody id="users-table"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Products -->
+        <div class="data-card">
+            <h2>🛍️ Sản phẩm tồn kho</h2>
+            <div class="table-scroll">
+                <table>
+                    <thead><tr><th>Ảnh</th><th>Tên sản phẩm</th><th>Giá</th></tr></thead>
+                    <tbody id="products-table"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- User Carts -->
+        <div class="data-card" style="grid-column: 1 / -1;">
+            <h2>🛒 Giỏ hàng khách đang chờ (Carts)</h2>
+            <div class="table-scroll">
+                <table id="carts-table-content">
+                    <thead>
+                        <tr>
+                            <th>Khách hàng</th>
+                            <th>Sản phẩm</th>
+                            <th>Số lượng</th>
+                            <th>Đơn giá</th>
+                            <th>Thành tiền</th>
+                        </tr>
+                    </thead>
+                    <tbody id="carts-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Orders -->
+        <div class="data-card" style="grid-column: 1 / -1;">
+            <h2>📦 Lịch sử giao dịch (Orders)</h2>
+            <div class="table-scroll" style="max-height: 500px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mã đơn</th>
+                            <th>Khách hàng</th>
+                            <th>Địa chỉ</th>
+                            <th>Số điện thoại</th>
+                            <th>Tổng tiền</th>
+                            <th>Ngày đặt</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-table"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="../js/script.js"></script>
+<script>
+    async function initDashboard() {
+        try {
+            // 1. Load Stats
+            const statsRes = await adminFetch('/stats');
+            if (statsRes.ok) {
+                const stats = await statsRes.json();
+                document.getElementById('stat-revenue').innerText = (stats.totalRevenue || 0).toLocaleString() + 'đ';
+                document.getElementById('stat-orders').innerText = stats.totalOrders || 0;
+                document.getElementById('stat-users').innerText = stats.totalUsers || 0;
+                document.getElementById('stat-products').innerText = stats.totalProducts || 0;
+            }
+
+            // 2. Load Users
+            const userRes = await adminFetch('/users');
+            if (userRes.ok) {
+                const users = await userRes.json();
+                document.getElementById('users-table').innerHTML = users.map(u => `
+                    <tr>
+                        <td style="font-weight:600;">${u.username}</td>
+                        <td>${u.email}</td>
+                        <td style="color:#888;">${new Date(u.created_at).toLocaleDateString()}</td>
+                    </tr>
+                `).join('') || '<tr><td colspan="3">Chưa có người dùng</td></tr>';
+            }
+
+            // 3. Load Products
+            const prodRes = await fetch('/products?limit=100');
+            if (prodRes.ok) {
+                const data = await prodRes.json();
+                document.getElementById('products-table').innerHTML = data.products.map(p => `
+                    <tr>
+                        <td><img src="${p.image}" class="img-thumb" onerror="this.src='../images/placeholder.jpg'"></td>
+                        <td style="max-width:250px;">${p.name}</td>
+                        <td style="font-weight:bold; color:var(--danger);">${p.price.toLocaleString()}đ</td>
+                    </tr>
+                `).join('') || '<tr><td colspan="3">Trống</td></tr>';
+            }
+
+            // 4. Load User Carts
+            const cartRes = await adminFetch('/user-carts');
+            if (cartRes.ok) {
+                const userCarts = await cartRes.json();
+                let cartHtml = '';
+                Object.keys(userCarts).forEach(username => {
+                    userCarts[username].forEach(item => {
+                        cartHtml += `
+                            <tr>
+                                <td style="font-weight:600;">${username}</td>
+                                <td>${item.productName}</td>
+                                <td>${item.quantity}</td>
+                                <td>${item.price.toLocaleString()}đ</td>
+                                <td style="font-weight:bold; color:var(--primary);">${(item.price * item.quantity).toLocaleString()}đ</td>
+                            </tr>
+                        `;
+                    });
+                });
+                document.getElementById('carts-table-body').innerHTML = cartHtml || '<tr><td colspan="5">Không có khách nào đang để hàng trong giỏ</td></tr>';
+            }
+
+            // 5. Load Orders
+            const orderRes = await adminFetch('/orders');
+            if (orderRes.ok) {
+                const orders = await orderRes.json();
+                document.getElementById('orders-table').innerHTML = orders.map(o => `
+                    <tr>
+                        <td style="font-weight:bold; color:var(--primary);">#${o.id}</td>
+                        <td>${o.full_name}</td>
+                        <td style="max-width:300px; font-size:0.8rem;">${o.address}</td>
+                        <td>${o.phone}</td>
+                        <td style="font-weight:bold; color:var(--danger);">${o.total_amount.toLocaleString()}đ</td>
+                        <td style="color:#888;">${new Date(o.created_at).toLocaleString()}</td>
+                    </tr>
+                `).join('') || '<tr><td colspan="6">Chưa có giao dịch nào</td></tr>';
+            }
+        } catch (e) {
+            console.error('Lỗi Dashboard:', e);
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const user = JSON.parse(localStorage.getItem('user'));
+        if (!user || user.username !== 'admin') {
+            alert('Quyền truy cập bị từ chối!');
+            window.location.href = '/';
+        } else {
+            initDashboard();
+        }
+    });
+</script>
+</body>
+</html>

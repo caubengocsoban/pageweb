@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Giỏ hàng - Shop JSX</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body onload="loadCart()">
+
+<header>
+  <h1>🛒GIỎ HÀNG</h1>
+  <a href="/">⬅ Tiếp tục mua sắm</a>
+</header>
+
+<main class="container">
+  <div id="cart" class="cart-container">
+    <!-- Cart items will be loaded here -->
+  </div>
+
+  <div class="cart-actions">
+    <button onclick="clearCart()" class="clear-btn">🗑️ Xoá toàn bộ giỏ hàng</button>
+  </div>
+
+  <div class="cart-total">
+    <div id="total">Tổng tiền: 0đ</div>
+    <button class="checkout-btn" onclick="checkout()">Thanh toán</button>
+    <button class="clear-cart-btn" onclick="clearCart()" style="background:var(--gray-500); margin-top:10px;">Xóa giỏ hàng</button>
+
+    <div style="margin-top: 50px; border-top: 2px solid var(--gray-200); padding-top: 30px;">
+      <h3>📜 Lịch sử mua hàng</h3>
+      <div id="user-orders">Đang tải lịch sử...</div>
+    </div>
+  </div>
+</main>
+
+<script src="../js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Chi tiết sản phẩm - Shop JSX</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .product-detail-container { display: flex; gap: 40px; margin-top: 40px; background: white; padding: 30px; border-radius: 20px; box-shadow: var(--shadow-lg); }
+    .product-image-large { flex: 1; }
+    .product-image-large img { width: 100%; border-radius: 15px; object-fit: cover; }
+    .product-info-detailed { flex: 1; }
+    .product-price-large { font-size: 2rem; color: var(--danger-color); font-weight: bold; margin: 20px 0; }
+    .action-buttons { display: flex; gap: 15px; margin-top: 30px; }
+    .buy-now { background: var(--primary-color); flex: 2; }
+    .add-to-cart-large { background: white; color: var(--primary-color); border: 2px solid var(--primary-color); flex: 1; }
+    .features-list { margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee; }
+    .features-list li { list-style: none; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-content">
+    <h1 onclick="window.location.href='/'" style="cursor:pointer;">👕 Fashion & Hub</h1>
+    <nav class="nav-menu">
+      <a href="/">Trang chủ</a>
+      <a href="/cart.html">Giỏ hàng</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div id="product-detail" class="product-detail-container">
+    <!-- Nội dung chi tiết sản phẩm sẽ được load ở đây -->
+    <p>Đang tải thông tin sản phẩm...</p>
+  </div>
+
+  <section style="margin-top: 60px;">
+    <h2 class="section-title">✨ Sản phẩm tương tự</h2>
+    <div id="recommendation-list" class="products-grid-mini">
+      <!-- Load gợi ý ở đây -->
+    </div>
+  </section>
+</main>
+
+<script src="../js/script.js"></script>
+<script>
+  async function loadProductDetail() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const id = urlParams.get('id');
+    if (!id) return window.location.href = '/';
+
+    try {
+      const res = await fetch(`/products/${id}`);
+      if (res.ok) {
+        const p = await res.json();
+        document.getElementById('product-detail').innerHTML = `
+          <div class="product-image-large">
+            <img src="${p.image}" onerror="this.src='../images/placeholder.jpg'">
+          </div>
+          <div class="product-info-detailed">
+            <h1>${p.name}</h1>
+            <p class="product-price-large">${p.price.toLocaleString()}đ</p>
+            <p style="color:#666; line-height:1.6;">Sản phẩm thời trang cao cấp từ thương hiệu Yame, chất liệu bền đẹp, form dáng hiện đại phù hợp cho mọi lứa tuổi.</p>
+            
+            <div class="action-buttons">
+              <button class="buy-now" onclick="addToCart(${p.id})">MUA NGAY</button>
+              <button class="add-to-cart-large" onclick="addToCart(${p.id})">THÊM GIỎ HÀNG</button>
+            </div>
+
+            <div class="features-list">
+              <ul>
+                <li>✅ Giao hàng nhanh 2-4 ngày</li>
+                <li>✅ Đổi trả miễn phí trong 7 ngày</li>
+                <li>✅ Kiểm tra hàng trước khi thanh toán</li>
+              </ul>
+            </div>
+          </div>
+        `;
+      }
+    } catch (e) { console.error('Lỗi load chi tiết'); }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    loadProductDetail();
+    loadRecommendations();
+  });
+</script>
+</body>
+</html>

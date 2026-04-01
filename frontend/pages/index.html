@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Shop JSX</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+
+<header>
+  <div class="header-content">
+    <h1 onclick="clickHeader('👕Fashion & Hub')">👕Fashion & Hub</h1>
+    <nav class="nav-menu">
+      <a href="#home">Trang chủ</a>
+      <a href="#products">Sản phẩm</a>
+      <a href="#about">Giới thiệu</a>
+      <a href="#contact">Liên hệ</a>
+    </nav>
+    <div class="header-actions">
+      <a href="login.html" onclick="clicklogin('🔐 Đăng Xuất')" class="login-btn">🔐 Đăng nhập</a>
+      <a href="cart.html" class="cart-btn">🛒 Giỏ hàng <span id="cart-count">0</span></a>
+      <a href="admin.html" id="admin-link" style="display: none;" class="admin-btn">⚙️ Admin</a>
+      <a href="database.html" id="database-link" style="display: none;" class="admin-btn">🗄️ Database</a>
+    </div>
+  </div>
+</header>
+
+<div id="welcome-message" style="display: none; background: #d4edda; color: #155724; padding: 10px; text-align: center; margin-bottom: 10px;"></div>
+<div id="home" class="slider">
+  <div class="floating-products" id="floatingProducts"></div>
+  <img id="sliderImage" src="../images/ao1.avif" alt="Fashion & Hub Banner">
+</div>
+<main class="container">
+  <div class="shop-layout">
+    <!-- Sidebar for Filters -->
+    <aside class="sidebar">
+      <div class="filter-section">
+        <h3>💰 Lọc theo giá</h3>
+        <div class="filter-group">
+          <label><input type="radio" name="price-filter" value="all" checked onclick="applyPriceFilter(0, 9999999)"> Tất cả</label>
+          <label><input type="radio" name="price-filter" value="0-200" onclick="applyPriceFilter(0, 200000)"> Dưới 200.000đ</label>
+          <label><input type="radio" name="price-filter" value="200-500" onclick="applyPriceFilter(200000, 500000)"> 200.000đ - 500.000đ</label>
+          <label><input type="radio" name="price-filter" value="500+" onclick="applyPriceFilter(500000, 9999999)"> Trên 500.000đ</label>
+        </div>
+      </div>
+      
+      <div class="search-section-sidebar">
+        <h3>🔍 Tìm kiếm</h3>
+        <div class="search-container">
+          <input type="text" id="searchInput" placeholder="Tìm tên sản phẩm..." onkeyup="searchItem()">
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-content">
+      <!-- Recommendations Section -->
+      <section id="recommendations" class="recommendations-container">
+        <h2 class="section-title">✨ Gợi ý cho bạn</h2>
+        <div id="recommendation-list" class="products-grid-mini">
+          <!-- Recommended products will load here -->
+        </div>
+      </section>
+
+      <!-- All Products Section -->
+      <section id="all-products">
+        <h2 class="section-title">👕 Tất cả sản phẩm</h2>
+        <div class="products">
+          <!-- Products will be loaded here by JavaScript -->
+        </div>
+        <div class="more">
+          <button onclick="loadMore()">Xem thêm</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- Products Section -->
+<section id="products" class="section">
+  <div class="container">
+    <h2>🌟 Sản Phẩm Nổi Bật</h2>
+    <p>Khám phá bộ sưu tập sản phẩm chất lượng cao từ Yame - thương hiệu thời trang Việt Nam hàng đầu</p>
+    <div class="products-grid">
+      <!-- Products will be loaded here by JavaScript -->
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="section about-section">
+  <div class="container">
+    <div class="about-content">
+      <div class="about-text">
+        <h2>📖 Về Fashion & Hub</h2>
+        <p><strong>Fashion & Hub</strong> là nền tảng thương mại điện tử hàng đầu Việt Nam, chuyên cung cấp các sản phẩm thời trang chất lượng cao từ các thương hiệu uy tín.</p>
+
+        <h3>🎯 Sứ Mệnh Của Chúng Tôi</h3>
+        <p>Chúng tôi cam kết mang đến cho khách hàng những sản phẩm thời trang chất lượng, phong cách hiện đại với giá cả phải chăng. Đồng thời tạo ra trải nghiệm mua sắm trực tuyến thuận tiện và an toàn.</p>
+
+        <h3>⭐ Tại Sao Chọn Fashion & Hub?</h3>
+        <ul>
+          <li><strong>🚚 Giao Hàng Nhanh Chóng:</strong> Giao hàng trong 24-48 giờ trên toàn quốc</li>
+          <li><strong>🔒 Thanh Toán An Toàn:</strong> Nhiều phương thức thanh toán bảo mật</li>
+          <li><strong>🔄 Đổi Trả Dễ Dàng:</strong> Chính sách đổi trả trong 30 ngày</li>
+          <li><strong>💬 Hỗ Trợ 24/7:</strong> Đội ngũ chăm sóc khách hàng chuyên nghiệp</li>
+          <li><strong>🏆 Sản Phẩm Chính Hãng:</strong> 100% sản phẩm chính hãng từ Yame</li>
+        </ul>
+
+        <h3>📈 Thống Kê</h3>
+        <div class="stats">
+          <div class="stat-item">
+            <span class="stat-number">10,000+</span>
+            <span class="stat-label">Khách hàng hài lòng</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">50,000+</span>
+            <span class="stat-label">Sản phẩm đã bán</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">99%</span>
+            <span class="stat-label">Đánh giá 5 sao</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-image">
+        <img src="../images/icon1.png" alt="Fashion & Hub" style="max-width: 100%; border-radius: 10px;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="section contact-section">
+  <div class="container">
+    <h2>📞 Liên Hệ Với Chúng Tôi</h2>
+    <p>Chúng tôi luôn sẵn sàng hỗ trợ bạn. Hãy liên hệ với chúng tôi qua các kênh sau:</p>
+
+    <div class="contact-grid">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <h3>Địa Chỉ</h3>
+        <p>123 Đường ABC, Quận XYZ<br>Hồ Chí Minh, Việt Nam</p>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <h3>Điện Thoại</h3>
+        <p>Hotline: 1900 XXX XXX<br>CSKH: 028 XXX XXXX</p>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <h3>Email</h3>
+        <p>Hỗ trợ: support@fashionhub.vn<br>Kinh doanh: sales@fashionhub.vn</p>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">🕒</div>
+        <h3>Giờ Làm Việc</h3>
+        <p>Thứ 2 - Thứ 6: 8:00 - 18:00<br>Thứ 7 - Chủ nhật: 9:00 - 17:00</p>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <h3>Gửi Tin Nhắn Cho Chúng Tôi</h3>
+      <form id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="contactName">Họ và tên *</label>
+            <input type="text" id="contactName" name="name" required>
+          </div>
+          <div class="form-group">
+            <label for="contactEmail">Email *</label>
+            <input type="email" id="contactEmail" name="email" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="contactSubject">Chủ đề</label>
+          <input type="text" id="contactSubject" name="subject">
+        </div>
+        <div class="form-group">
+          <label for="contactMessage">Nội dung *</label>
+          <textarea id="contactMessage" name="message" rows="5" required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Gửi Tin Nhắn</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer style="background: var(--gray-900); color: white; padding: 40px 0; margin-top: 60px;">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px;">
+    <div>
+      <h3 style="margin-bottom: 16px; color: var(--primary-color);">👕 Fashion & Hub</h3>
+      <p style="color: var(--gray-400); line-height: 1.6;">Nơi tốt nhất để khám phá phong cách thời trang hiện đại với những sản phẩm chất lượng cao.</p>
+    </div>
+    <div>
+      <h4 style="margin-bottom: 16px;">Liên kết</h4>
+      <ul style="list-style: none; padding: 0; margin: 0;">
+        <li style="margin-bottom: 8px;"><a href="#" style="color: var(--gray-400); text-decoration: none;">Trang chủ</a></li>
+        <li style="margin-bottom: 8px;"><a href="#" style="color: var(--gray-400); text-decoration: none;">Sản phẩm</a></li>
+        <li style="margin-bottom: 8px;"><a href="#" style="color: var(--gray-400); text-decoration: none;">Giới thiệu</a></li>
+        <li style="margin-bottom: 8px;"><a href="#" style="color: var(--gray-400); text-decoration: none;">Liên hệ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="margin-bottom: 16px;">Hỗ trợ</h4>
+      <ul style="list-style: none; padding: 0; margin: 0;">
+        <li style="margin-bottom: 8px;"><a href="#" style="color: var(--gray-400); text-decoration: none;">FAQ</a></li>
+        <li style="margin-bottom: 8px;"><a href="#" style="color: var(--gray-400); text-decoration: none;">Chính sách đổi trả</a></li>
+        <li style="margin-bottom: 8px;"><a href="#" style="color: var(--gray-400); text-decoration: none;">Vận chuyển</a></li>
+        <li style="margin-bottom: 8px;"><a href="#" style="color: var(--gray-400); text-decoration: none;">Liên hệ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="margin-bottom: 16px;">Theo dõi chúng tôi</h4>
+      <div style="display: flex; gap: 12px;">
+        <a href="#" style="color: var(--gray-400); text-decoration: none; font-size: 24px;">📘</a>
+        <a href="#" style="color: var(--gray-400); text-decoration: none; font-size: 24px;">📷</a>
+        <a href="#" style="color: var(--gray-400); text-decoration: none; font-size: 24px;">🐦</a>
+        <a href="#" style="color: var(--gray-400); text-decoration: none; font-size: 24px;">📺</a>
+      </div>
+    </div>
+  </div>
+  <div style="border-top: 1px solid var(--gray-800); margin-top: 40px; padding-top: 20px; text-align: center; color: var(--gray-500);">
+    <p>© 2026 Fashion & Hub. Tất cả quyền được bảo lưu.</p>
+  </div>
+</footer>
+
+<script src="../js/script.js"></script>
+</body>
+</html>
